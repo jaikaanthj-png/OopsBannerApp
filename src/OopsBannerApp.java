@@ -1,53 +1,62 @@
 /**
- * OOPSBannerApp UC7 - Store Character Pattern in a Class
- * This version encapsulates character patterns into a dedicated class structure.
+import java.util.HashMap;
+
+/**
+ * OOPSBannerApp UC8 - Use Map for Character Patterns and Render via Function
+ * This final version utilizes the Collections Framework (HashMap) and 
+ * StringBuilder for an efficient, modular, and scalable banner system.
  * * @author Developer
- * @version 7.0
+ * @version 8.0
  */
-public class OopsBannerApp{
+import java.util.HashMap;
 
-    /**
-     * Inner class to encapsulate a character and its banner pattern.
-     */
-    static class CharacterPattern {
-        private char character;
-        private String[] pattern;
-
-        public CharacterPattern(char character, String[] pattern) {
-            this.character = character;
-            this.pattern = pattern;
-        }
-
-        public String getRow(int row) {
-            return pattern[row];
-        }
-    }
+public class OopsBannerApp {
 
     public static void main(String[] args) {
-        // Define patterns for each character
-        CharacterPattern charO = new CharacterPattern('O', 
-            new String[]{" OOO ", "O   O", "O   O", "O   O", "O   O", "O   O", " OOO "});
-        CharacterPattern charP = new CharacterPattern('P', 
-            new String[]{"PPPP ", "P   P", "P   P", "PPPP ", "P    ", "P    ", "P    "});
-        CharacterPattern charS = new CharacterPattern('S', 
-            new String[]{" SSSS", "S    ", "S    ", " SSS ", "    S", "    S", "SSSS "});
+        // 1. Initialize the character map
+        HashMap<Character, String[]> charMap = createCharacterMap();
+        
+        // 2. Define the message to display
+        String message = "OOPS";
+        
+        // 3. Display the banner using the modular function
+        displayBanner(message, charMap);
+    }
 
-        // Use an array to store the 7 lines of the final banner
-        String[] banner = new String[7];
+    // Creates ASCII patterns
+    public static HashMap<Character, String[]> createCharacterMap() {
+        HashMap<Character, String[]> charMap = new HashMap<>();
 
-        for (int i = 0; i < 7; i++) {
-            // Build each row by retrieving patterns from the CharacterPattern objects
-            banner[i] = String.join("  ", 
-                charO.getRow(i), 
-                charO.getRow(i), 
-                charP.getRow(i), 
-                charS.getRow(i)
-            );
-        }
+        charMap.put('O', new String[]{
+            " OOO ", "O   O", "O   O", "O   O", "O   O", "O   O", " OOO "
+        });
 
-        // Print the final banner
-        for (String line : banner) {
-            System.out.println(line);
+        charMap.put('P', new String[]{
+            "PPPP ", "P   P", "P   P", "PPPP ", "P    ", "P    ", "P    "
+        });
+
+        charMap.put('S', new String[]{
+            " SSSS", "S    ", "S    ", " SSS ", "    S", "    S", "SSSS "
+        });
+
+        return charMap;
+    }
+
+    // Displays banner
+    public static void displayBanner(String message, HashMap<Character, String[]> charMap) {
+
+        int patternHeight = 7;
+
+        for (int line = 0; line < patternHeight; line++) {
+            StringBuilder sb = new StringBuilder();
+
+            for (char ch : message.toUpperCase().toCharArray()) {
+                if (charMap.containsKey(ch)) {
+                    sb.append(charMap.get(ch)[line]).append("  ");
+                }
+            }
+
+            System.out.println(sb.toString());
         }
     }
 }
